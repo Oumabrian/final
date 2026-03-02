@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Portal — SkyLift Home Based Tuition Centre</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Merriweather:wght@700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ── Login Screen ───────────────────────────────────── -->
+  <div id="adminLoginScreen" class="auth-container">
+    <div class="auth-box">
+      <img src="logo.jpeg" alt="SkyLift Logo" class="auth-logo">
+      <div class="auth-header">
+        <h1>SkyLift</h1>
+        <h2>Admin Portal</h2>
+        <p>Home Based Tuition Centre — Restricted Access</p>
+      </div>
+      <form id="adminLoginForm" class="auth-form" novalidate>
+        <div class="form-group">
+          <label for="adminUsername">Username</label>
+          <input type="text" id="adminUsername" placeholder="Enter username" autocomplete="username" required>
+        </div>
+        <div class="form-group">
+          <label for="adminPassword">Password</label>
+          <input type="password" id="adminPassword" placeholder="Enter password" autocomplete="current-password" required>
+        </div>
+        <div id="loginError" style="display:none;color:#dc2626;font-size:.85rem;margin-bottom:1rem;padding:.75rem;background:#fee2e2;border-radius:8px;"></div>
+        <button type="submit" class="btn-submit">Login to Admin Panel</button>
+      </form>
+      <div style="text-align:center;margin-top:1rem;">
+        <a href="index.html" class="auth-back">← Back to Website</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Admin Dashboard ────────────────────────────────── -->
+  <div id="adminDashboard" class="dashboard" style="display:none;">
+    <aside class="sidebar" id="adminSidebar">
+      <div class="sidebar-header">
+        <img src="logo.jpeg" alt="SkyLift Logo" class="sidebar-logo">
+        <div style="font-size:.8rem;font-weight:600;color:var(--primary);">Admin Panel</div>
+        <small>SkyLift Tuition Centre</small>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section-label">Overview</div>
+        <a href="#" class="nav-item active" data-page="dashboard">
+          <span class="nav-icon">📊</span> Dashboard
+        </a>
+
+        <div class="nav-section-label">Management</div>
+        <a href="#" class="nav-item" data-page="inquiries">
+          <span class="nav-icon">📧</span> Inquiries
+          <span class="nav-badge" id="inquiryBadge">0</span>
+        </a>
+        <a href="#" class="nav-item" data-page="students">
+          <span class="nav-icon">👥</span> Students
+        </a>
+        <a href="#" class="nav-item" data-page="teachers">
+          <span class="nav-icon">👨‍🏫</span> Teachers
+        </a>
+
+        <div class="nav-section-label">Actions</div>
+        <a href="#" class="nav-item" data-page="create">
+          <span class="nav-icon">➕</span> Create Accounts
+        </a>
+        <a href="#" class="nav-item" data-page="classes">
+          <span class="nav-icon">📚</span> Classes
+        </a>
+        <a href="#" class="nav-item" data-page="announcements">
+          <span class="nav-icon">📢</span> Announcements
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="user-pill">
+          <div class="user-avatar">A</div>
+          <div class="user-info">
+            <div class="user-name">Administrator</div>
+            <div class="user-role">Full Access</div>
+          </div>
+        </div>
+        <button id="adminLogoutBtn" class="btn-danger" style="width:100%;margin-top:.75rem;justify-content:center;">
+          🚪 Logout
+        </button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="dashboard-header">
+        <div style="display:flex;align-items:center;gap:1rem;">
+          <button class="nav-toggle" id="sidebarToggle" style="display:none;"><span></span><span></span><span></span></button>
+          <h1 id="adminPageTitle">Dashboard</h1>
+        </div>
+        <div class="header-right">
+          <span id="currentDateTime" style="font-size:.82rem;color:var(--gray-500);"></span>
+          <span class="header-name">Administrator</span>
+        </div>
+      </header>
+
+      <div class="content-area">
+
+        <!-- Dashboard Page -->
+        <div id="dashboardPage" class="page-content">
+          <div class="stats-row">
+            <div class="stat-mini">
+              <div class="stat-icon">📧</div>
+              <div class="stat-num" id="totalInquiries">0</div>
+              <div class="stat-lbl">Total Inquiries</div>
+            </div>
+            <div class="stat-mini accent-blue">
+              <div class="stat-icon">👥</div>
+              <div class="stat-num" id="totalStudents">0</div>
+              <div class="stat-lbl">Active Students</div>
+            </div>
+            <div class="stat-mini accent-amber">
+              <div class="stat-icon">👨‍🏫</div>
+              <div class="stat-num" id="totalTeachers">0</div>
+              <div class="stat-lbl">Teachers</div>
+            </div>
+            <div class="stat-mini accent-red">
+              <div class="stat-icon">⏳</div>
+              <div class="stat-num" id="pendingInquiries">0</div>
+              <div class="stat-lbl">Pending Inquiries</div>
+            </div>
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;">
+            <div class="dashboard-card">
+              <h2>Recent Inquiries</h2>
+              <div id="recentInquiriesTable"></div>
+            </div>
+            <div class="dashboard-card">
+              <h2>Recent Students</h2>
+              <div id="recentStudentsTable"></div>
+            </div>
+          </div>
+
+          <div class="dashboard-card" style="margin-top:0;">
+            <h2>Quick Actions</h2>
+            <div style="display:flex;flex-wrap:wrap;gap:1rem;">
+              <button class="btn-green" onclick="switchPage('inquiries')">📧 View Inquiries</button>
+              <button class="btn-outline" onclick="switchPage('create')">➕ Create Account</button>
+              <button class="btn-outline" onclick="switchPage('students')">👥 Manage Students</button>
+              <button class="btn-outline" onclick="switchPage('announcements')">📢 Send Announcement</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Inquiries Page -->
+        <div id="inquiriesPage" class="page-content" style="display:none;">
+          <div class="dashboard-card">
+            <div class="d-flex justify-between" style="margin-bottom:1rem;">
+              <h2 style="border:none;margin:0;padding:0;">Student Inquiries</h2>
+              <input type="search" id="inquirySearch" placeholder="🔍 Search inquiries..." style="padding:.5rem 1rem;border:1.5px solid var(--gray-200);border-radius:var(--radius-sm);font-size:.85rem;width:220px;">
+            </div>
+            <div id="inquiriesList"></div>
+          </div>
+        </div>
+
+        <!-- Students Page -->
+        <div id="studentsPage" class="page-content" style="display:none;">
+          <div class="dashboard-card">
+            <div class="d-flex justify-between" style="margin-bottom:1rem;">
+              <h2 style="border:none;margin:0;padding:0;">All Students</h2>
+              <input type="search" id="studentSearch" placeholder="🔍 Search students..." style="padding:.5rem 1rem;border:1.5px solid var(--gray-200);border-radius:var(--radius-sm);font-size:.85rem;width:220px;">
+            </div>
+            <div id="studentsList"></div>
+          </div>
+        </div>
+
+        <!-- Teachers Page -->
+        <div id="teachersPage" class="page-content" style="display:none;">
+          <div class="dashboard-card">
+            <h2>All Teachers</h2>
+            <div id="teachersList"></div>
+          </div>
+        </div>
+
+        <!-- Create Accounts Page -->
+        <div id="createPage" class="page-content" style="display:none;">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;">
+            <div class="dashboard-card">
+              <h2>Create Student Account</h2>
+              <form id="createStudentForm" novalidate>
+                <div class="form-group">
+                  <label>Full Name *</label>
+                  <input type="text" id="studentFullName" placeholder="e.g. Jane Wanjiku" required>
+                </div>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label>Username *</label>
+                    <input type="text" id="studentUsername" placeholder="e.g. jane.wanjiku" required>
+                  </div>
+                  <div class="form-group">
+                    <label>Password *</label>
+                    <input type="text" id="studentPassword" placeholder="e.g. sky12345" required>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label>Email</label>
+                  <input type="email" id="studentEmail" placeholder="student@email.com">
+                </div>
+                <div class="form-group">
+                  <label>Grade Level</label>
+                  <select id="studentGrade">
+                    <option value="">Select Grade</option>
+                    <option>Grade 1-3</option><option>Grade 4-6</option>
+                    <option>Grade 7-8</option><option>Form 1-2</option><option>Form 3-4</option>
+                  </select>
+                </div>
+                <button type="submit" class="btn-green" style="width:100%;">Create Student Account</button>
+              </form>
+            </div>
+
+            <div class="dashboard-card">
+              <h2>Create Teacher Account</h2>
+              <form id="createTeacherForm" novalidate>
+                <div class="form-group">
+                  <label>Full Name *</label>
+                  <input type="text" id="teacherFullName" placeholder="e.g. Mr. James Otieno" required>
+                </div>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label>Username *</label>
+                    <input type="text" id="teacherUsername" placeholder="e.g. james.otieno" required>
+                  </div>
+                  <div class="form-group">
+                    <label>Password *</label>
+                    <input type="text" id="teacherPassword" placeholder="e.g. tch12345" required>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label>Email</label>
+                  <input type="email" id="teacherEmail" placeholder="teacher@email.com">
+                </div>
+                <div class="form-group">
+                  <label>Subject Specialisation</label>
+                  <select id="teacherSubject">
+                    <option value="">Select Subject</option>
+                    <option>Mathematics</option><option>Sciences</option>
+                    <option>English</option><option>Languages</option>
+                    <option>Humanities</option><option>Business Studies</option>
+                    <option>Computer Studies</option><option>Creative Arts</option>
+                  </select>
+                </div>
+                <button type="submit" class="btn-green" style="width:100%;">Create Teacher Account</button>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <!-- Classes Page -->
+        <div id="classesPage" class="page-content" style="display:none;">
+          <div class="dashboard-card">
+            <h2>Class Schedule</h2>
+            <div id="classesTable"></div>
+          </div>
+        </div>
+
+        <!-- Announcements Page -->
+        <div id="announcementsPage" class="page-content" style="display:none;">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;">
+            <div class="dashboard-card">
+              <h2>Send Announcement</h2>
+              <form id="announcementForm">
+                <div class="form-group">
+                  <label>Title *</label>
+                  <input type="text" id="annTitle" placeholder="e.g. Term 1 Exams Schedule" required>
+                </div>
+                <div class="form-group">
+                  <label>Message *</label>
+                  <textarea id="annMessage" rows="5" placeholder="Type your announcement here..." required></textarea>
+                </div>
+                <div class="form-group">
+                  <label>Send To</label>
+                  <select id="annTarget">
+                    <option value="all">Everyone (Students & Teachers)</option>
+                    <option value="students">Students Only</option>
+                    <option value="teachers">Teachers Only</option>
+                  </select>
+                </div>
+                <button type="submit" class="btn-green" style="width:100%;">📢 Send Announcement</button>
+              </form>
+            </div>
+            <div class="dashboard-card">
+              <h2>Previous Announcements</h2>
+              <div id="announcementList"></div>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /content-area -->
+    </main>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="admin.js"></script>
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/254706748946" target="_blank" title="Chat with us on WhatsApp" style="position:fixed;bottom:30px;right:30px;z-index:9999;background-color:#25D366;color:#fff;border-radius:50px;padding:14px 20px;display:flex;align-items:center;gap:10px;text-decoration:none;font-family:sans-serif;font-weight:bold;font-size:15px;box-shadow:0 4px 15px rgba(0,0,0,0.3);"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.554 4.117 1.522 5.847L.057 23.882l6.197-1.493A11.954 11.954 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.032-1.384l-.36-.214-3.733.9.933-3.64-.235-.374A9.818 9.818 0 1112 21.818z"/></svg> WhatsApp Us</a>
+</body>
+</html>

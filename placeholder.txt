@@ -1,0 +1,7 @@
+Due to network restrictions, please manually download these images from GoalStar:
+1. https://goalstarhometuition.com/wp-content/uploads/2025/04/pexels-august-de-richelieu-4260486-1024x683.jpg -> about-us.jpg
+2. https://goalstarhometuition.com/wp-content/uploads/2025/04/pexels-vlada-karpovich-7025531-1024x683.jpg -> homeschool.jpg  
+3. https://goalstarhometuition.com/wp-content/uploads/2025/04/Post-3.jpg -> online-tutor.jpg
+4. https://goalstarhometuition.com/wp-content/uploads/2025/04/AdobeStock_277897738-1024x683.jpeg -> inperson.jpg
+
+Or use CSS background placeholders as implemented below.

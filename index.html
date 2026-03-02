@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SkyLift Home Based Tuition Centre — Professional online tutoring with live interactive classes, expert teachers, and personalized learning for Kenyan students.">
+  <title>SkyLift Home Based Tuition Centre — Quality Home Education</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Merriweather:wght@700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ── Navigation ─────────────────────────────────────── -->
+  <nav id="navbar">
+    <div class="nav-container">
+      <a href="#home" class="logo">
+        <img src="logo.jpeg" alt="SkyLift Logo" class="logo-img">
+        <div class="logo-text">
+          <span class="logo-main">SkyLift</span>
+          <span class="logo-sub">Home Based Tuition Centre</span>
+        </div>
+      </a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#subjects">Subjects</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#testimonials">Testimonials</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <!-- Login links shown only in mobile menu -->
+        <li class="nav-mobile-only"><a href="student-portal.html">Student Login</a></li>
+        <li class="nav-mobile-only"><a href="teacher-portal.html">Teacher Login</a></li>
+        <li class="nav-mobile-only"><a href="admin-login.html">Admin Login</a></li>
+      </ul>
+
+      <!-- Desktop-only login buttons -->
+      <div class="nav-actions">
+        <a href="student-portal.html" class="nav-link-btn">Student Login</a>
+        <a href="teacher-portal.html" class="nav-link-btn">Teacher Login</a>
+        <a href="admin-login.html" class="nav-cta">Admin</a>
+      </div>
+
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ── Hero Section ──────────────────────────────────────── -->
+  <section id="home" class="hero">
+    <div class="hero-slider">
+      <!-- Slide 1 -->
+      <div class="hero-slide active">
+        <div class="hero-bg-overlay"></div>
+        <div class="hero-content">
+          <div class="hero-text">
+            <div class="hero-info-bar">
+              <span class="hero-info-item">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 7L2 7"/></svg>
+                info@skylift.co.ke
+              </span>
+              <span class="hero-info-divider">|</span>
+              <span class="hero-info-item">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.55a2 2 0 0 1 1.99-2.18h3.04a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.01a16 16 0 0 0 6.08 6.08l.97-.97a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7a2 2 0 0 1 1.72 2.05z"/></svg>
+                +254 706 748 946
+              </span>
+            </div>
+            <h1>Welcome to SkyLift<br>Home Based Tuition</h1>
+            <p class="hero-subtitle">The Epitome of Knowledge</p>
+            <div class="hero-buttons">
+              <a href="#enrollment-form" class="btn-hero-primary">Register Today</a>
+              <a href="#subjects" class="btn-hero-secondary">Our Services</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 2 -->
+      <div class="hero-slide">
+        <div class="hero-bg-overlay"></div>
+        <div class="hero-content">
+          <div class="hero-text">
+            <div class="hero-info-bar">
+              <span class="hero-info-item">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 7L2 7"/></svg>
+                info@skylift.co.ke
+              </span>
+              <span class="hero-info-divider">|</span>
+              <span class="hero-info-item">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.55a2 2 0 0 1 1.99-2.18h3.04a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.01a16 16 0 0 0 6.08 6.08l.97-.97a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7a2 2 0 0 1 1.72 2.05z"/></svg>
+                +254 706 748 946
+              </span>
+            </div>
+            <h1>Quality Homeschooling<br>and Online Tutoring</h1>
+            <p class="hero-subtitle">Our Teaching is Compliant to American, British and Kenyan Curriculum</p>
+            <div class="hero-buttons">
+              <a href="#enrollment-form" class="btn-hero-primary">Register Today</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 3 -->
+      <div class="hero-slide">
+        <div class="hero-bg-overlay"></div>
+        <div class="hero-content">
+          <div class="hero-text">
+            <div class="hero-info-bar">
+              <span class="hero-info-item">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 7L2 7"/></svg>
+                info@skylift.co.ke
+              </span>
+              <span class="hero-info-divider">|</span>
+              <span class="hero-info-item">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.55a2 2 0 0 1 1.99-2.18h3.04a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.01a16 16 0 0 0 6.08 6.08l.97-.97a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7a2 2 0 0 1 1.72 2.05z"/></svg>
+                +254 706 748 946
+              </span>
+            </div>
+            <h1>Enroll With Us</h1>
+            <p class="hero-subtitle">Boost your success with our syllabus acceleration, intensive crash programs, personalized home tuition, and targeted exam revisions — available for all subjects!</p>
+            <div class="hero-buttons">
+              <a href="#enrollment-form" class="btn-hero-primary">Register Today</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slider Controls -->
+    <div class="hero-slider-controls">
+      <button class="slider-dot active" data-slide="0"></button>
+      <button class="slider-dot" data-slide="1"></button>
+      <button class="slider-dot" data-slide="2"></button>
+    </div>
+  </section>
+
+  <!-- ── Stats Section ───────────────────────────────────── -->
+  <section class="stats-section">
+    <div class="stats-container">
+      <div class="stat-item">
+        <div class="stat-icon">📚</div>
+        <h3>100+</h3>
+        <p>Online Courses and Programs</p>
+      </div>
+      <div class="stat-item">
+        <div class="stat-icon">👨‍🏫</div>
+        <h3>50+</h3>
+        <p>Instructors</p>
+      </div>
+      <div class="stat-item">
+        <div class="stat-icon">📜</div>
+        <h3>100%</h3>
+        <p>Certification</p>
+      </div>
+      <div class="stat-item">
+        <div class="stat-icon">🎓</div>
+        <h3>1.3k+</h3>
+        <p>Learners</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Subjects ────────────────────────────────────────── -->
+  <section id="subjects" class="subjects">
+    <div class="section-header">
+      <div class="section-tag">Our Curriculum</div>
+      <h2 class="section-title">Curriculums &amp; Subjects</h2>
+      <p>We offer tuition across 8 internationally recognised curricula, taught by qualified and experienced educators.</p>
+    </div>
+
+    <!-- Curricula Pills -->
+    <div class="curricula-list">
+      <span class="curriculum-pill">CBE Curriculum</span>
+      <span class="curriculum-pill">8.4.4 Curriculum</span>
+      <span class="curriculum-pill">Cambridge Curriculum</span>
+      <span class="curriculum-pill">Pearson Edexcel</span>
+      <span class="curriculum-pill">Cambridge Primary</span>
+      <span class="curriculum-pill">Cambridge Lower Secondary</span>
+      <span class="curriculum-pill">International Baccalaureate (IB)</span>
+      <span class="curriculum-pill">American Curriculum</span>
+    </div>
+
+    <div class="subjects-grid">
+      <!-- Cambridge Primary -->
+      <div class="subject-card">
+        <div class="subject-icon">🌱</div>
+        <h3>Cambridge Primary</h3>
+        <p class="subject-level">Year 4, 5 &amp; 6</p>
+        <p>Mathematics, Science, Reading &amp; Spelling</p>
+        <ul class="subject-features">
+          <li>Strong foundational learning</li>
+          <li>Interactive &amp; engaging lessons</li>
+          <li>Cambridge-aligned content</li>
+        </ul>
+        <button class="btn-select-subject" data-subject="Cambridge Primary (Year 4-6)">Select</button>
+      </div>
+
+      <!-- Cambridge Lower Secondary -->
+      <div class="subject-card">
+        <div class="subject-icon">📘</div>
+        <h3>Cambridge Lower Secondary</h3>
+        <p class="subject-level">Year 7, 8 &amp; 9</p>
+        <p>Mathematics, Science (Physics, Chemistry &amp; Biology), English, Kiswahili, French, Geography, ICT / Computer Science, History</p>
+        <ul class="subject-features">
+          <li>Full subject range covered</li>
+          <li>Bilingual &amp; language support</li>
+          <li>Technology &amp; humanities included</li>
+        </ul>
+        <button class="btn-select-subject" data-subject="Cambridge Lower Secondary (Year 7-9)">Select</button>
+      </div>
+
+      <!-- IGCSE -->
+      <div class="subject-card">
+        <div class="subject-icon">🎓</div>
+        <h3>IGCSE</h3>
+        <p class="subject-level">Year 10 &amp; 11</p>
+        <p>Mathematics, Physics, Chemistry, Biology, English, Literature, French, Geography, ICT / Computer Science, History</p>
+        <ul class="subject-features">
+          <li>Exam-focused preparation</li>
+          <li>Past paper practice</li>
+          <li>Science &amp; humanities balance</li>
+        </ul>
+        <button class="btn-select-subject" data-subject="IGCSE (Year 10-11)">Select</button>
+      </div>
+
+      <!-- AS & A Levels -->
+      <div class="subject-card">
+        <div class="subject-icon">🏆</div>
+        <h3>AS &amp; A Levels</h3>
+        <p class="subject-level">Year 12 &amp; 13</p>
+        <p>Mathematics, Physics, Chemistry, Biology, English, Law, French, Geography, ICT, Information Technology, History</p>
+        <ul class="subject-features">
+          <li>University entrance preparation</li>
+          <li>Advanced concept mastery</li>
+          <li>Law &amp; IT as specialist options</li>
+        </ul>
+        <button class="btn-select-subject" data-subject="AS & A Levels (Year 12-13)">Select</button>
+      </div>
+
+      <!-- Mathematics -->
+      <div class="subject-card">
+        <div class="subject-icon">📐</div>
+        <h3>Mathematics</h3>
+        <p>Algebra, Geometry, Calculus, Statistics</p>
+        <ul class="subject-features">
+          <li>Problem-solving techniques</li>
+          <li>Exam preparation &amp; past papers</li>
+          <li>Interactive practice sessions</li>
+        </ul>
+        <button class="btn-select-subject" data-subject="Mathematics">Select</button>
+      </div>
+
+      <!-- Sciences -->
+      <div class="subject-card">
+        <div class="subject-icon">🔬</div>
+        <h3>Sciences</h3>
+        <p>Physics, Chemistry, Biology</p>
+        <ul class="subject-features">
+          <li>Virtual lab experiments</li>
+          <li>Concept clarity sessions</li>
+          <li>Practicals preparation</li>
+        </ul>
+        <button class="btn-select-subject" data-subject="Sciences">Select</button>
+      </div>
+
+      <!-- Languages -->
+      <div class="subject-card">
+        <div class="subject-icon">🗣️</div>
+        <h3>Languages</h3>
+        <p>English, Kiswahili, French</p>
+        <ul class="subject-features">
+          <li>Conversational fluency</li>
+          <li>Grammar mastery</li>
+          <li>Literature &amp; oral skills</li>
+        </ul>
+        <button class="btn-select-subject" data-subject="Languages">Select</button>
+      </div>
+
+      <!-- ICT & Computer Science -->
+      <div class="subject-card">
+        <div class="subject-icon">💻</div>
+        <h3>ICT &amp; Computer Science</h3>
+        <p>Programming, ICT, Information Technology</p>
+        <ul class="subject-features">
+          <li>Coding fundamentals</li>
+          <li>Microsoft Office suite</li>
+          <li>Digital literacy &amp; safety</li>
+        </ul>
+        <button class="btn-select-subject" data-subject="ICT & Computer Science">Select</button>
+      </div>
+    </div>
+
+    <div class="selected-subjects-area" id="selectedSubjectsArea" style="display:none;">
+      <h3>✅ Your Selected Subjects</h3>
+      <div class="selected-subjects-list" id="selectedSubjectsList"></div>
+      <button class="btn-green" id="proceedToContact">Continue to Enrollment Form →</button>
+    </div>
+  </section>
+
+  <!-- ── About / Features ────────────────────────────────── -->
+  <section id="about" class="about">
+    <div class="section-header">
+      <div class="section-tag">Why SkyLift?</div>
+      <h2 class="section-title">Skills at Your Own Pace and Location</h2>
+      <p>At SkyLift Home Based Tuition Centre, we believe every child deserves focused attention and a learning approach that suits their unique needs. We specialise in one-on-one tuition and homeschooling support designed to help learners build confidence, stay motivated, and excel academically.</p>
+    </div>
+
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon-wrap">🏠</div>
+        <h3>Home-Based Learning</h3>
+        <p>Quality education delivered right to your doorstep. Learn, engage, and grow with our expert tutors — all from the comfort of your home.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon-wrap">👨‍🏫</div>
+        <h3>Expert Teachers</h3>
+        <p>Experienced, background-checked tutors who are passionate about education and committed to making learning enjoyable and effective.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon-wrap">📹</div>
+        <h3>Live Interactive Classes</h3>
+        <p>Real-time video classes with screen sharing, digital whiteboard, and Q&A sessions — just like being in a classroom.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon-wrap">📊</div>
+        <h3>Progress Tracking</h3>
+        <p>Detailed performance analytics and reports for students, teachers, and parents to monitor academic growth.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon-wrap">🎯</div>
+        <h3>Personalised Learning Plans</h3>
+        <p>Customised curriculum tailored to each student's unique learning style, pace, and academic goals.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon-wrap">⏰</div>
+        <h3>Flexible Scheduling</h3>
+        <p>Evening and weekend sessions available to fit your family's schedule — learn when it's convenient for you.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon-wrap">🏆</div>
+        <h3>Exam-Focused Preparation</h3>
+        <p>Targeted KCPE and KCSE prep with past papers, revision sessions, and proven exam techniques for success.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon-wrap">📱</div>
+        <h3>Mobile Friendly</h3>
+        <p>Access lessons, assignments, and grades from any device — phone, tablet, or laptop.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── About Us Section (with Image) ───────────────────── -->
+  <section class="about-section-with-image">
+    <div class="about-image-container">
+      <img src="https://goalstarhometuition.com/wp-content/uploads/2025/04/pexels-august-de-richelieu-4260486-1024x683.jpg" alt="Students Learning Together" class="about-img" onerror="this.style.background='linear-gradient(135deg, #10b981 0%, #059669 100%)';this.alt='Learning Image';">
+    </div>
+    <div class="about-text-container">
+      <div class="section-tag">About Us</div>
+      <h2>Skills at Your Own Pace and Location</h2>
+      <p>At <strong>SkyLift Home Based Tuition</strong>, we believe every child deserves focused attention and a learning approach that suits their unique needs. We specialize in one-on-one tuition and homeschooling support designed to help learners build confidence, stay motivated, and excel academically.</p>
+      <p>Our team of experienced, background-checked tutors is passionate about education and committed to making learning enjoyable and effective.</p>
+      <p>Whether you're a parent seeking academic support for your child or a student preparing for major exams, SkyLift is your trusted partner in academic success.</p>
+      <h3 style="margin-top:2rem;color:var(--primary);font-size:1.5rem;">Begin Your Learning Adventure</h3>
+    </div>
+  </section>
+
+  <!-- ── Learning Modes Section ──────────────────────────── -->
+  <section class="learning-modes">
+    <div class="learning-mode-card">
+      <img src="https://goalstarhometuition.com/wp-content/uploads/2025/04/pexels-vlada-karpovich-7025531-1024x683.jpg" alt="Home Schooling" class="mode-img">
+      <div class="mode-content">
+        <h3>Home Schooling</h3>
+        <p>A system designed to bring quality education right to your doorstep, allowing you to learn, engage, and grow with our expert tutors—all from the comfort of your home.</p>
+        <a href="#enrollment-form" class="btn-mode">Enroll Now →</a>
+      </div>
+    </div>
+
+    <div class="learning-mode-card">
+      <img src="https://goalstarhometuition.com/wp-content/uploads/2025/04/Post-3.jpg" alt="Online Tutoring" class="mode-img">
+      <div class="mode-content">
+        <h3>Online Tutoring</h3>
+        <p>Easily connect with tutors online through your phone, tablet, or computer and enjoy real-time interaction and learning.</p>
+        <a href="#enrollment-form" class="btn-mode">Enroll Now →</a>
+      </div>
+    </div>
+
+    <div class="learning-mode-card">
+      <img src="https://goalstarhometuition.com/wp-content/uploads/2025/04/AdobeStock_277897738-1024x683.jpeg" alt="In-Person Learning" class="mode-img">
+      <div class="mode-content">
+        <h3>In-person</h3>
+        <p>Flexible learning, your way — expert tuition available on evenings and weekends to fit your schedule.</p>
+        <a href="#enrollment-form" class="btn-mode">Enroll Now →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Stats Counter Section ───────────────────────────── -->
+  <section class="counter-section">
+    <div class="counter-container">
+      <div class="counter-item">
+        <h2 class="counter-number" data-target="1300">0</h2>
+        <p>Active Learners</p>
+      </div>
+      <div class="counter-item">
+        <h2 class="counter-number" data-target="100">0</h2>
+        <p>Online Courses</p>
+      </div>
+      <div class="counter-item">
+        <h2 class="counter-number" data-target="50">0</h2>
+        <p>Instructors</p>
+      </div>
+      <div class="counter-item">
+        <h2 class="counter-number" data-target="100">0</h2>
+        <p>Satisfaction %</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Testimonials ─────────────────────────────────────── -->
+  <section id="testimonials" class="testimonials">
+    <div class="section-header">
+      <div class="section-tag">Our Clients Testimony</div>
+      <h2 class="section-title">Testimonial</h2>
+      <p>We take pride in delivering exceptional services that are thoughtfully tailored to meet the unique needs of our clients and learners. Our proven track record, backed by glowing testimonials, showcases our unwavering dedication and deep passion for providing innovative pathways to quality education.</p>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"I reached out to SkyLift Tuition to help with exam preparation and they offered exceptional services. The tutor was friendly and developed a custom program that aligned with learning preferences and schedule. I like the professionalism and overall approach and I would recommend their services. And I passed my exams. Truly satisfied!"</p>
+        <div class="testi-author">
+          <div class="testi-avatar">B</div>
+          <div>
+            <div class="testi-name">Bethany</div>
+            <div class="testi-grade">Learner</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"I was quite sceptical about Home Tuition but SKYLIFT made it so easy and comfortable to try the services for my kid. He was struggling with the STEMs and he got a very understanding and patient tutor. His overall attitude changed and grades gradually improved. I have used the service since and I am excited and happy with the outcome. Wonderful work!"</p>
+        <div class="testi-author">
+          <div class="testi-avatar">R</div>
+          <div>
+            <div class="testi-name">Rollins</div>
+            <div class="testi-grade">Parent</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"SkyLift has made it possible to navigate complex course materials. The custom programs are perfect as they treat every learner as a special case with unique talents and abilities. I reached out for help with Computer Science course and the private tutor helped a great deal. Thank you SkyLift!"</p>
+        <div class="testi-author">
+          <div class="testi-avatar">J</div>
+          <div>
+            <div class="testi-name">John</div>
+            <div class="testi-grade">Learner</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Before joining SkyLift, I struggled a lot with my studies, especially in math and science. The one-on-one sessions really helped me understand things better and at my own pace. My confidence has grown so much, and my grades have improved a lot too! The tutor was super supportive and made learning way less stressful. I actually enjoy studying now!"</p>
+        <div class="testi-author">
+          <div class="testi-avatar">E</div>
+          <div>
+            <div class="testi-name">Esther</div>
+            <div class="testi-grade">Learner</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Contact ─────────────────────────────────────────── -->
+  <section id="contact" class="contact">
+    <div class="section-header">
+      <div class="section-tag">Enroll Today</div>
+      <h2 class="section-title">Get Started in 24 Hours</h2>
+      <p>Fill in the form below and our admin will create your student account and contact you with your login credentials.</p>
+    </div>
+
+    <div class="contact-container">
+      <div class="contact-info">
+        <h3>Contact Information</h3>
+        <p>Reach out to us and we'll set up everything for you — typically within 24 hours.</p>
+        <div class="contact-details">
+          <div class="contact-item">
+            <div class="contact-icon">📍</div>
+            <div class="contact-item-text">
+              <h4>Location</h4>
+              <p>Nairobi, Kenya<br>Serving students nationwide</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">📞</div>
+            <div class="contact-item-text">
+              <h4>Phone / WhatsApp</h4>
+              <p>+254 700 123 456<br>+254 733 789 012</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">✉️</div>
+            <div class="contact-item-text">
+              <h4>Email</h4>
+              <p>info@skylift.co.ke<br>admissions@skylift.co.ke</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">🕒</div>
+            <div class="contact-item-text">
+              <h4>Working Hours</h4>
+              <p>Mon – Sat: 8:00 AM – 6:00 PM<br>Sunday: Closed</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-form" id="enrollment-form">
+        <h3>Student Enrollment Inquiry</h3>
+        <p class="form-note">📋 Once submitted, our admin will review your details and send login credentials via SMS/Email within 24 hours.</p>
+
+        <form id="inquiryForm" novalidate>
+          <div class="form-group">
+            <label for="studentName">Student Full Name *</label>
+            <input type="text" id="studentName" placeholder="e.g. John Kamau" required>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="studentEmail">Student Email *</label>
+              <input type="email" id="studentEmail" placeholder="student@email.com" required>
+            </div>
+            <div class="form-group">
+              <label for="studentPhone">Student Phone *</label>
+              <input type="tel" id="studentPhone" placeholder="+254 7XX XXX XXX" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="message">Additional Information</label>
+            <textarea id="message" rows="3" placeholder=""></textarea>
+          </div>
+
+          <button type="submit" class="btn-submit">Submit Enrollment Inquiry →</button>
+          <p class="form-footer">🔒 Your information is secure and will only be used to create your account.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Footer ──────────────────────────────────────────── -->
+  <footer>
+    <div class="footer-content">
+      <!-- Left: Logo + Social Icons -->
+      <div class="footer-left">
+        <a href="#home" class="logo footer-logo">
+          <img src="logo.jpeg" alt="SkyLift Logo" class="logo-img" style="width:52px;height:52px;">
+          <div class="logo-text">
+            <span class="logo-main">SkyLift</span>
+            <span class="logo-sub">Home Based Tuition Centre</span>
+          </div>
+        </a>
+        <p class="footer-tagline">The Epitome of Knowledge</p>
+        <div class="footer-social-icons">
+          <!-- Facebook -->
+          <a href="#" class="social-icon" title="Facebook" aria-label="Facebook">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+          </a>
+          <!-- Instagram -->
+          <a href="#" class="social-icon" title="Instagram" aria-label="Instagram">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </a>
+          <!-- Email -->
+          <a href="mailto:info@skylift.co.ke" class="social-icon" title="Email Us" aria-label="Email">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 7L2 7"/></svg>
+          </a>
+          <!-- Phone -->
+          <a href="tel:+254725133136" class="social-icon" title="Call Us" aria-label="Call">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.55a2 2 0 0 1 1.99-2.18h3.04a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.01a16 16 0 0 0 6.08 6.08l.97-.97a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7a2 2 0 0 1 1.72 2.05z"/></svg>
+          </a>
+          <!-- WhatsApp -->
+          <a href="https://wa.me/254725133136" target="_blank" class="social-icon social-icon-wa" title="WhatsApp Us" aria-label="WhatsApp">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.554 4.117 1.522 5.847L.057 23.882l6.197-1.493A11.954 11.954 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.032-1.384l-.36-.214-3.733.9.933-3.64-.235-.374A9.818 9.818 0 1112 21.818z"/></svg>
+          </a>
+          <!-- LinkedIn -->
+          <a href="#" class="social-icon" title="LinkedIn" aria-label="LinkedIn">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Right: Contact Details -->
+      <div class="footer-right">
+        <h4 class="footer-right-title">Get In Touch</h4>
+        <div class="footer-contact-list">
+          <div class="footer-contact-row">
+            <span class="footer-contact-label">Address</span>
+            <span class="footer-contact-value">SkyLift Home Based Tuition Centre<br>Nairobi, Kenya</span>
+          </div>
+          <div class="footer-contact-row">
+            <span class="footer-contact-label">Location</span>
+            <span class="footer-contact-value">Nairobi, Kenya<br>Serving students nationwide &amp; online</span>
+          </div>
+          <div class="footer-contact-row">
+            <span class="footer-contact-label">Email Us</span>
+            <span class="footer-contact-value">
+              <a href="mailto:info@skylift.co.ke">info@skylift.co.ke</a><br>
+              <a href="mailto:admissions@skylift.co.ke">admissions@skylift.co.ke</a>
+            </span>
+          </div>
+          <div class="footer-contact-row">
+            <span class="footer-contact-label">Phone Us</span>
+            <span class="footer-contact-value">
+              <a href="tel:+254725133136">+254 725 133 136</a>
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 SkyLift Home Based Tuition Centre. All rights reserved.</span>
+      <span>Made with ❤️ in Kenya 🇰🇪</span>
+    </div>
+  </footer>
+
+  <!-- Toast notification -->
+  <div class="toast" id="toast"></div>
+
+  <script src="script.js"></script>
+  <!-- Floating Action Buttons -->
+  <div class="fab-group">
+    <!-- Enroll Now floating button -->
+    <a href="#enrollment-form" class="fab fab-enroll" title="Enroll Now">
+      <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+      Enroll Now!
+    </a>
+    <!-- WhatsApp floating button -->
+    <a href="https://wa.me/254725133136" target="_blank" class="fab fab-whatsapp" title="Chat with us on WhatsApp">
+      <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.554 4.117 1.522 5.847L.057 23.882l6.197-1.493A11.954 11.954 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.032-1.384l-.36-.214-3.733.9.933-3.64-.235-.374A9.818 9.818 0 1112 21.818z"/></svg>
+      WhatsApp Us
+    </a>
+  </div>
+</body>
+</html>

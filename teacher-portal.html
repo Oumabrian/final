@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teacher Portal — SkyLift Home Based Tuition Centre</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Merriweather:wght@700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ── Login Screen ───────────────────────────────────── -->
+  <div id="teacherLoginScreen" class="auth-container">
+    <div class="auth-box">
+      <img src="logo.jpeg" alt="SkyLift Logo" class="auth-logo">
+      <div class="auth-header">
+        <h1>SkyLift</h1>
+        <h2>Teacher Portal</h2>
+        <p>Home Based Tuition Centre</p>
+      </div>
+      <form id="teacherLoginForm" class="auth-form" novalidate>
+        <div class="form-group">
+          <label for="teacherLoginUsername">Username</label>
+          <input type="text" id="teacherLoginUsername" placeholder="Enter your username" autocomplete="username" required>
+        </div>
+        <div class="form-group">
+          <label for="teacherLoginPassword">Password</label>
+          <input type="password" id="teacherLoginPassword" placeholder="Enter your password" autocomplete="current-password" required>
+        </div>
+        <div id="teacherLoginError" style="display:none;color:#dc2626;font-size:.85rem;margin-bottom:1rem;padding:.75rem;background:#fee2e2;border-radius:8px;"></div>
+        <button type="submit" class="btn-submit">Login to Teacher Portal</button>
+      </form>
+      <div style="text-align:center;margin-top:1rem;">
+        <a href="index.html" class="auth-back">← Back to Website</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Teacher Dashboard ──────────────────────────────── -->
+  <div id="teacherDashboard" class="dashboard" style="display:none;">
+    <aside class="sidebar" id="teacherSidebar">
+      <div class="sidebar-header">
+        <img src="logo.jpeg" alt="SkyLift Logo" class="sidebar-logo">
+        <div style="font-size:.8rem;font-weight:600;color:var(--primary);">Teacher Portal</div>
+        <small>SkyLift Tuition Centre</small>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section-label">Teaching</div>
+        <a href="#" class="nav-item active" data-page="dashboard">
+          <span class="nav-icon">📊</span> Dashboard
+        </a>
+        <a href="#" class="nav-item" data-page="classes">
+          <span class="nav-icon">📚</span> My Classes
+        </a>
+        <a href="#" class="nav-item" data-page="materials">
+          <span class="nav-icon">📎</span> Materials
+        </a>
+        <a href="#" class="nav-item" data-page="assignments">
+          <span class="nav-icon">✍️</span> Assignments
+        </a>
+        <a href="#" class="nav-item" data-page="exams">
+          <span class="nav-icon">📝</span> Exams
+        </a>
+
+        <div class="nav-section-label">Students</div>
+        <a href="#" class="nav-item" data-page="grading">
+          <span class="nav-icon">🎯</span> Grade Work
+          <span class="nav-badge" id="gradingBadge" style="display:none">0</span>
+        </a>
+        <a href="#" class="nav-item" data-page="students">
+          <span class="nav-icon">👥</span> My Students
+        </a>
+        <a href="#" class="nav-item" data-page="messages">
+          <span class="nav-icon">💬</span> Messages
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="user-pill">
+          <div class="user-avatar" id="teacherAvatarLetter">T</div>
+          <div class="user-info">
+            <div class="user-name" id="sidebarTeacherName">Teacher</div>
+            <div class="user-role" id="sidebarTeacherSubject">—</div>
+          </div>
+        </div>
+        <button id="teacherLogoutBtn" class="btn-danger" style="width:100%;margin-top:.75rem;justify-content:center;">
+          🚪 Logout
+        </button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="dashboard-header">
+        <div style="display:flex;align-items:center;gap:1rem;">
+          <button class="nav-toggle" id="sidebarToggle"><span></span><span></span><span></span></button>
+          <h1 id="teacherPageTitle">Dashboard</h1>
+        </div>
+        <div class="header-right">
+          <span id="teacherName" class="header-name"></span>
+        </div>
+      </header>
+
+      <div class="content-area">
+
+        <!-- Dashboard Page -->
+        <div id="dashboardPage" class="page-content">
+          <div class="stats-row">
+            <div class="stat-mini">
+              <div class="stat-icon">👥</div>
+              <div class="stat-num" id="tStudentCount">0</div>
+              <div class="stat-lbl">My Students</div>
+            </div>
+            <div class="stat-mini accent-blue">
+              <div class="stat-icon">✍️</div>
+              <div class="stat-num" id="tAssignCount">0</div>
+              <div class="stat-lbl">Assignments Set</div>
+            </div>
+            <div class="stat-mini accent-red">
+              <div class="stat-icon">⏳</div>
+              <div class="stat-num" id="tPendingGrading">0</div>
+              <div class="stat-lbl">Awaiting Grading</div>
+            </div>
+            <div class="stat-mini accent-amber">
+              <div class="stat-icon">📝</div>
+              <div class="stat-num" id="tExamCount">0</div>
+              <div class="stat-lbl">Exams Created</div>
+            </div>
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;">
+            <div class="dashboard-card">
+              <h2>Recent Assignments</h2>
+              <div id="tRecentAssign"></div>
+            </div>
+            <div class="dashboard-card">
+              <h2>Quick Actions</h2>
+              <div style="display:flex;flex-direction:column;gap:.75rem;padding-top:.5rem;">
+                <button class="btn-green" onclick="tSwitchPage('assignments')">✍️ Create Assignment</button>
+                <button class="btn-green" onclick="tSwitchPage('exams')">📝 Create Exam</button>
+                <button class="btn-outline" onclick="tSwitchPage('grading')">🎯 Grade Submissions</button>
+                <button class="btn-outline" onclick="tSwitchPage('classes')">📹 Start Live Class</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Materials Page -->
+        <div id="materialsPage" class="page-content" style="display:none;">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;">
+            <div class="dashboard-card">
+              <h2>Upload Class Material</h2>
+              <form id="uploadMaterialForm" novalidate>
+                <div class="form-group">
+                  <label>Material Title *</label>
+                  <input type="text" id="materialTitle" placeholder="e.g. Chapter 5 Notes" required>
+                </div>
+                <div class="form-group">
+                  <label>Subject</label>
+                  <input type="text" id="materialSubject" placeholder="e.g. Mathematics">
+                </div>
+                <div class="form-group">
+                  <label>Description</label>
+                  <textarea id="materialDesc" rows="2" placeholder="Brief description of the material..."></textarea>
+                </div>
+                <div class="form-group">
+                  <label>Upload File *</label>
+                  <input type="file" id="materialFile" accept=".pdf,.doc,.docx,.ppt,.pptx,.jpg,.jpeg,.png" required style="padding:.5rem;border:1.5px solid var(--gray-200);border-radius:var(--radius-sm);font-size:.85rem;">
+                  <small style="color:var(--gray-400);font-size:.75rem;display:block;margin-top:.25rem;">PDF, Word, PowerPoint, or Images</small>
+                </div>
+                <button type="submit" class="btn-green" style="width:100%;">Upload Material</button>
+              </form>
+            </div>
+            <div class="dashboard-card">
+              <h2>My Materials</h2>
+              <div id="materialsList"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Classes Page (actual content) -->
+        <div id="classesPage" class="page-content" style="display:none;">
+          <div class="dashboard-card">
+            <div class="d-flex justify-between" style="margin-bottom:1.5rem;">
+              <h2 style="border:none;padding:0;margin:0;">My Classes</h2>
+              <button class="btn-green" onclick="document.getElementById('scheduleClassSection').style.display='block'">+ Schedule Class</button>
+            </div>
+
+            <div id="scheduleClassSection" style="display:none;background:var(--green-50);padding:1.5rem;border-radius:var(--radius-lg);margin-bottom:1.5rem;border:1.5px solid var(--green-100);">
+              <h3 style="margin-bottom:1rem;">Schedule a New Class</h3>
+              <form id="scheduleClassForm">
+                <div class="form-row">
+                  <div class="form-group">
+                    <label>Class Title *</label>
+                    <input type="text" id="classTitle" placeholder="e.g. Algebra — Chapter 5" required>
+                  </div>
+                  <div class="form-group">
+                    <label>Subject</label>
+                    <input type="text" id="classSubject" placeholder="e.g. Mathematics">
+                  </div>
+                </div>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label>Date *</label>
+                    <input type="date" id="classDate" required>
+                  </div>
+                  <div class="form-group">
+                    <label>Time *</label>
+                    <input type="time" id="classTime" required>
+                  </div>
+                </div>
+                <div style="display:flex;gap:.75rem;">
+                  <button type="submit" class="btn-green">Schedule Class</button>
+                  <button type="button" class="btn-outline" onclick="document.getElementById('scheduleClassSection').style.display='none'">Cancel</button>
+                </div>
+              </form>
+            </div>
+
+            <div id="classesContent" class="cards-grid"></div>
+          </div>
+        </div>
+
+        <!-- Assignments Page -->
+        <div id="assignmentsPage" class="page-content" style="display:none;">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;">
+            <div class="dashboard-card">
+              <h2>Create Assignment</h2>
+              <form id="createAssignmentForm" novalidate>
+                <div class="form-group">
+                  <label>Title *</label>
+                  <input type="text" id="assignTitle" placeholder="e.g. Algebra Worksheet 1" required>
+                </div>
+                <div class="form-group">
+                  <label>Description / Instructions *</label>
+                  <textarea id="assignDesc" rows="4" placeholder="Describe the assignment clearly..." required></textarea>
+                </div>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label>Subject</label>
+                    <input type="text" id="assignSubject" placeholder="e.g. Mathematics">
+                  </div>
+                  <div class="form-group">
+                    <label>Due Date *</label>
+                    <input type="date" id="assignDue" required>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label>Attach File (Optional)</label>
+                  <input type="file" id="assignFile" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png" style="padding:.5rem;border:1.5px solid var(--gray-200);border-radius:var(--radius-sm);font-size:.85rem;">
+                  <small style="color:var(--gray-400);font-size:.75rem;display:block;margin-top:.25rem;">PDF, Word, or Image files</small>
+                </div>
+                <button type="submit" class="btn-green" style="width:100%;">Create Assignment</button>
+              </form>
+            </div>
+            <div class="dashboard-card">
+              <h2>My Assignments</h2>
+              <div id="myAssignmentsList"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Exams Page -->
+        <div id="examsPage" class="page-content" style="display:none;">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;">
+            <div class="dashboard-card">
+              <h2>Create Exam</h2>
+              <form id="createExamForm" novalidate>
+                <div class="form-group">
+                  <label>Exam Title *</label>
+                  <input type="text" id="examTitle" placeholder="e.g. Mid-Term Maths Exam" required>
+                </div>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label>Subject</label>
+                    <input type="text" id="examSubject" placeholder="e.g. Mathematics">
+                  </div>
+                  <div class="form-group">
+                    <label>Exam Date *</label>
+                    <input type="date" id="examDate" required>
+                  </div>
+                </div>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label>Duration (minutes)</label>
+                    <input type="number" id="examDuration" placeholder="e.g. 90" min="15" max="300">
+                  </div>
+                  <div class="form-group">
+                    <label>Total Marks</label>
+                    <input type="number" id="examMarks" placeholder="e.g. 100" min="10">
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label>Instructions</label>
+                  <textarea id="examInstructions" rows="3" placeholder="e.g. Answer all questions. No calculators."></textarea>
+                </div>
+                <div class="form-group">
+                  <label>Attach Exam Paper (Optional)</label>
+                  <input type="file" id="examFile" accept=".pdf,.doc,.docx" style="padding:.5rem;border:1.5px solid var(--gray-200);border-radius:var(--radius-sm);font-size:.85rem;">
+                  <small style="color:var(--gray-400);font-size:.75rem;display:block;margin-top:.25rem;">PDF or Word document</small>
+                </div>
+                <button type="submit" class="btn-green" style="width:100%;">Create Exam</button>
+              </form>
+            </div>
+            <div class="dashboard-card">
+              <h2>Created Exams</h2>
+              <div id="examsList"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Grading Page -->
+        <div id="gradingPage" class="page-content" style="display:none;">
+          <div class="dashboard-card">
+            <h2>Grade Student Submissions</h2>
+            <div id="gradingContent"></div>
+          </div>
+        </div>
+
+        <!-- Students Page -->
+        <div id="studentsPage" class="page-content" style="display:none;">
+          <div class="dashboard-card">
+            <h2>My Students</h2>
+            <div id="tStudentsList"></div>
+          </div>
+        </div>
+
+        <!-- Messages Page -->
+        <div id="messagesPage" class="page-content" style="display:none;">
+          <div class="dashboard-card" style="padding:0;">
+            <div style="padding:1.5rem 1.5rem 0;">
+              <h2 style="border:none;padding:0;margin-bottom:.5rem;">Messages from Students</h2>
+              <select id="studentSelector" style="padding:.5rem;border:1.5px solid var(--gray-200);border-radius:var(--radius-sm);font-size:.87rem;margin-bottom:1rem;min-width:200px;">
+                <option value="">Select a student...</option>
+              </select>
+            </div>
+            <div class="messages-area" id="teacherMessagesArea"></div>
+            <div class="msg-input-row">
+              <input type="text" id="teacherMsgInput" placeholder="Reply to student...">
+              <button id="teacherSendBtn">Send →</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="teacher-portal.js"></script>
+  <!-- WhatsApp Floating Button -->
+  <a href="https://wa.me/254725133136" target="_blank" title="Chat with us on WhatsApp"
+    style="position:fixed;bottom:30px;right:30px;z-index:9999;background-color:#25D366;color:#fff;border-radius:50px;padding:14px 20px;display:flex;align-items:center;gap:10px;text-decoration:none;font-family:sans-serif;font-weight:bold;font-size:15px;box-shadow:0 4px 15px rgba(0,0,0,0.3);">
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="white">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+      <path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.554 4.117 1.522 5.847L.057 23.882l6.197-1.493A11.954 11.954 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.032-1.384l-.36-.214-3.733.9.933-3.64-.235-.374A9.818 9.818 0 1112 21.818z"/>
+    </svg>
+    WhatsApp Us
+  </a>
+</body>
+</html>
+</html>

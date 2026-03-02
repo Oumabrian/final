@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Portal — SkyLift Home Based Tuition Centre</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Merriweather:wght@700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ── Login Screen ───────────────────────────────────── -->
+  <div id="loginScreen" class="auth-container">
+    <div class="auth-box">
+      <img src="logo.jpeg" alt="SkyLift Logo" class="auth-logo">
+      <div class="auth-header">
+        <h1>SkyLift</h1>
+        <h2>Student Portal</h2>
+        <p>Home Based Tuition Centre</p>
+      </div>
+      <form id="loginForm" class="auth-form" novalidate>
+        <div class="form-group">
+          <label for="loginUsername">Username</label>
+          <input type="text" id="loginUsername" placeholder="Enter your username" autocomplete="username" required>
+        </div>
+        <div class="form-group">
+          <label for="loginPassword">Password</label>
+          <input type="password" id="loginPassword" placeholder="Enter your password" autocomplete="current-password" required>
+        </div>
+        <div id="loginError" style="display:none;color:#dc2626;font-size:.85rem;margin-bottom:1rem;padding:.75rem;background:#fee2e2;border-radius:8px;"></div>
+        <button type="submit" class="btn-submit">Login to Student Portal</button>
+      </form>
+      <div style="text-align:center;margin-top:1.25rem;">
+        <p style="font-size:.85rem;color:var(--gray-500);">No account yet? <a href="index.html#enrollment-form" style="color:var(--primary);font-weight:600;">Apply for enrollment →</a></p>
+        <a href="index.html" class="auth-back" style="margin-top:.5rem;">← Back to Website</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Student Dashboard ──────────────────────────────── -->
+  <div id="studentDashboard" class="dashboard" style="display:none;">
+    <aside class="sidebar" id="studentSidebar">
+      <div class="sidebar-header">
+        <img src="logo.jpeg" alt="SkyLift Logo" class="sidebar-logo">
+        <div style="font-size:.8rem;font-weight:600;color:var(--primary);">Student Portal</div>
+        <small>SkyLift Tuition Centre</small>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section-label">My Learning</div>
+        <a href="#" class="nav-item active" data-page="dashboard">
+          <span class="nav-icon">📊</span> Dashboard
+        </a>
+        <a href="#" class="nav-item" data-page="classes">
+          <span class="nav-icon">📚</span> My Classes
+        </a>
+        <a href="#" class="nav-item" data-page="materials">
+          <span class="nav-icon">📎</span> Materials
+        </a>
+        <a href="#" class="nav-item" data-page="assignments">
+          <span class="nav-icon">✍️</span> Assignments
+          <span class="nav-badge" id="assignBadge" style="display:none">0</span>
+        </a>
+        <a href="#" class="nav-item" data-page="grades">
+          <span class="nav-icon">🎯</span> Grades
+        </a>
+
+        <div class="nav-section-label">Connect</div>
+        <a href="#" class="nav-item" data-page="messages">
+          <span class="nav-icon">💬</span> Messages
+        </a>
+        <a href="#" class="nav-item" data-page="announcements">
+          <span class="nav-icon">📢</span> Announcements
+        </a>
+
+        <div class="nav-section-label">Account</div>
+        <a href="#" class="nav-item" data-page="profile">
+          <span class="nav-icon">👤</span> My Profile
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="user-pill">
+          <div class="user-avatar" id="studentAvatarLetter">S</div>
+          <div class="user-info">
+            <div class="user-name" id="sidebarStudentName">Student</div>
+            <div class="user-role" id="sidebarStudentGrade">—</div>
+          </div>
+        </div>
+        <button id="logoutBtn" class="btn-danger" style="width:100%;margin-top:.75rem;justify-content:center;">
+          🚪 Logout
+        </button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="dashboard-header">
+        <div style="display:flex;align-items:center;gap:1rem;">
+          <button class="nav-toggle" id="sidebarToggle"><span></span><span></span><span></span></button>
+          <h1 id="pageTitle">Dashboard</h1>
+        </div>
+        <div class="header-right">
+          <span id="userName" class="header-name"></span>
+        </div>
+      </header>
+
+      <div class="content-area">
+
+        <!-- Dashboard Page -->
+        <div id="dashboardPage" class="page-content">
+          <div class="stats-row">
+            <div class="stat-mini">
+              <div class="stat-icon">📚</div>
+              <div class="stat-num" id="classCount">0</div>
+              <div class="stat-lbl">Active Classes</div>
+            </div>
+            <div class="stat-mini accent-red">
+              <div class="stat-icon">✍️</div>
+              <div class="stat-num" id="pendingCount">0</div>
+              <div class="stat-lbl">Pending Assignments</div>
+            </div>
+            <div class="stat-mini accent-blue">
+              <div class="stat-icon">🎯</div>
+              <div class="stat-num" id="avgGrade">—</div>
+              <div class="stat-lbl">Average Grade</div>
+            </div>
+            <div class="stat-mini accent-amber">
+              <div class="stat-icon">💬</div>
+              <div class="stat-num" id="msgCount">0</div>
+              <div class="stat-lbl">New Messages</div>
+            </div>
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;">
+            <div class="dashboard-card">
+              <h2>My Subjects</h2>
+              <div id="subjectsList"></div>
+            </div>
+            <div class="dashboard-card">
+              <h2>Recent Assignments</h2>
+              <div id="recentAssignments"></div>
+            </div>
+          </div>
+
+          <div class="dashboard-card" style="margin-top:0;">
+            <h2>Announcements</h2>
+            <div id="dashAnnouncements"></div>
+          </div>
+        </div>
+
+        <!-- Classes Page -->
+        <div id="classesPage" class="page-content" style="display:none;">
+          <div class="dashboard-card">
+            <h2>My Classes</h2>
+            <div id="classesContent" class="cards-grid"></div>
+          </div>
+        </div>
+
+        <!-- Materials Page -->
+        <div id="materialsPage" class="page-content" style="display:none;">
+          <div class="dashboard-card">
+            <h2>Class Materials</h2>
+            <p style="color:var(--gray-500);font-size:.9rem;margin-bottom:1.5rem;">Download study materials, notes, and resources shared by your teachers.</p>
+            <div id="studentMaterialsList"></div>
+          </div>
+        </div>
+
+        <!-- Assignments Page -->
+        <div id="assignmentsPage" class="page-content" style="display:none;">
+          <div class="dashboard-card">
+            <h2>Assignments</h2>
+            <div id="assignmentsContent"></div>
+          </div>
+        </div>
+
+        <!-- Grades Page -->
+        <div id="gradesPage" class="page-content" style="display:none;">
+          <div class="dashboard-card">
+            <h2>My Grades</h2>
+            <div id="gradesContent"></div>
+          </div>
+        </div>
+
+        <!-- Messages Page -->
+        <div id="messagesPage" class="page-content" style="display:none;">
+          <div class="dashboard-card" style="padding:0;">
+            <div style="padding:1.5rem;border-bottom:1px solid var(--gray-100);">
+              <h2 style="border:none;padding:0;margin:0;">Messages</h2>
+            </div>
+            <div class="messages-area" id="messagesArea"></div>
+            <div class="msg-input-row">
+              <input type="text" id="msgInput" placeholder="Type a message to your teacher...">
+              <button id="sendMsgBtn">Send →</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Announcements Page -->
+        <div id="announcementsPage" class="page-content" style="display:none;">
+          <div class="dashboard-card">
+            <h2>Announcements</h2>
+            <div id="announcementsContent"></div>
+          </div>
+        </div>
+
+        <!-- Profile Page -->
+        <div id="profilePage" class="page-content" style="display:none;">
+          <div class="dashboard-card">
+            <h2>My Profile</h2>
+            <div id="profileContent"></div>
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="student-portal.js"></script>
+
+  <!-- WhatsApp Floating Button -->
+  <a href="https://wa.me/254725133136" target="_blank" title="Chat with us on WhatsApp"
+    style="position:fixed;bottom:30px;right:30px;z-index:9999;background-color:#25D366;color:#fff;border-radius:50px;padding:14px 20px;display:flex;align-items:center;gap:10px;text-decoration:none;font-family:sans-serif;font-weight:bold;font-size:15px;box-shadow:0 4px 15px rgba(0,0,0,0.3);">
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="white">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+      <path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.554 4.117 1.522 5.847L.057 23.882l6.197-1.493A11.954 11.954 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.032-1.384l-.36-.214-3.733.9.933-3.64-.235-.374A9.818 9.818 0 1112 21.818z"/>
+    </svg>
+    WhatsApp Us
+  </a>
+</body>
+</html>
